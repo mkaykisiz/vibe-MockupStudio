@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Screenshot Generator - App Store Ekran Görüntüsü Hazırlama Aracı</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="vibemodes.svg">
+    <link rel="apple-touch-icon" href="vibemodes.svg">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="App Store ve Google Play için profesyonel ekran görüntüleri (screenshots) ve mockup'lar oluşturun. iPhone 15/14 çerçeveleri, panoramik arka planlar ve sürükle-bırak editörü ile ücretsiz iOS tasarım aracı.">
+    <meta name="keywords"
+        content="ios screenshot generator, app store screenshot maker, iphone mockup tool, app store ekran görüntüsü hazırlama, ios tasarım aracı, apple store görsel boyutu, screenshot designer, iphone 15 pro mockup, ücretsiz mockup oluşturucu">
+    <meta name="author" content="MockupStudio">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://mockupstudio.app/" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mockupstudio.app/">
+    <meta property="og:title" content="iOS Screenshot Generator - Profesyonel App Store Tasarımları">
+    <meta property="og:description"
+        content="Saniyeler içinde harika App Store ekran görüntüleri tasarlayın. Ücretsiz, online ve profesyonel iOS mockup aracı.">
+    <meta property="og:image" content="https://mockupstudio.app/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mockupstudio.app/">
+    <meta property="twitter:title" content="iOS Screenshot Generator - Profesyonel App Store Tasarımları">
+    <meta property="twitter:description"
+        content="Saniyeler içinde harika App Store ekran görüntüleri tasarlayın. Ücretsiz, online ve profesyonel iOS mockup aracı.">
+    <meta property="twitter:image" content="https://mockupstudio.app/assets/og-image.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "iOS Screenshot Designer",
+      "url": "https://mockupstudio.app",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Create professional App Store screenshots and mockups directly in your browser. Free iOS design tool with iPhone frames and customizable templates.",
+      "featureList": "Drag & drop interface, iPhone 15 frames, Gradient backgrounds, Multi-screen export, High resolution PNG download"
+    }
+    </script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="vibemodes.svg" width="32" height="32" alt="VibeModes Logo" style="border-radius: 8px;">
+                    <span>MockupStudio</span>
+                </div>
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button id="lang-tr" class="lang-btn active" title="Türkçe">TR</button>
+                    <button id="lang-en" class="lang-btn" title="English">EN</button>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Screenshot Size -->
+                <div class="control-group">
+                    <label class="control-label">
+                        <span data-i18n="screenshotSize">Ekran Görüntüsü Boyutu</span>
+                        <span class="info-icon" data-i18n-title="recommendedSize"
+                            title="App Store için önerilen boyut">ⓘ</span>
+                    </label>
+                    <div class="size-inputs">
+                        <input type="number" id="width-input" class="control-input" value="1290" min="100" max="3000">
+                        <span class="size-separator">×</span>
+                        <input type="number" id="height-input" class="control-input" value="2796" min="100" max="5000">
+                    </div>
+                    <div class="size-presets">
+                        <button class="size-preset-btn" data-width="1290" data-height="2796">6.7"</button>
+                        <button class="size-preset-btn" data-width="1284" data-height="2778">6.5"</button>
+                        <button class="size-preset-btn" data-width="1242" data-height="2688">6.5" Alt</button>
+                        <button class="size-preset-btn" data-width="1179" data-height="2556">6.1"</button>
+                    </div>
+                </div>
+
+                <!-- Number of Screens -->
+                <div class="control-group">
+                    <label class="control-label" data-i18n="screenCount">Ekran Sayısı</label>
+                    <input type="number" id="screen-count" class="control-input full-width" value="1" min="1" max="10">
+                </div>
+
+                <!-- Background Color -->
+                <div class="control-group">
+                    <label class="control-label" data-i18n="background">Arka Plan</label>
+                    <div class="background-options">
+                        <div class="color-row">
+                            <input type="color" id="bg-color-1" class="color-picker" value="#1a1a2e">
+                            <input type="color" id="bg-color-2" class="color-picker" value="#16213e">
+                        </div>
+                        <select id="gradient-direction" class="control-select">
+                            <option value="to bottom" data-i18n="topToBottom">Yukarıdan Aşağı</option>
+                            <option value="to right" data-i18n="leftToRight">Soldan Sağa</option>
+                            <option value="to bottom right" data-i18n="diagonal">Çapraz</option>
+                            <option value="radial" data-i18n="radial">Radyal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Device Frame Color -->
+                <div class="control-group">
+                    <label class="control-label" data-i18n="deviceColor">Cihaz Çerçeve Rengi</label>
+                    <div class="color-row">
+                        <input type="color" id="frame-color" class="color-picker" value="#1a1a2e">
+                        <div class="color-presets">
+                            <button class="color-preset-btn" data-color="#1a1a2e" style="background: #1a1a2e"
+                                title="Space Black"></button>
+                            <button class="color-preset-btn" data-color="#ffffff" style="background: #ffffff"
+                                title="Silver"></button>
+                            <button class="color-preset-btn" data-color="#f5d0c5" style="background: #f5d0c5"
+                                title="Pink"></button>
+                            <button class="color-preset-btn" data-color="#e3c9a6" style="background: #e3c9a6"
+                                title="Gold"></button>
+                            <button class="color-preset-btn" data-color="#4a5568" style="background: #4a5568"
+                                title="Graphite"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device Controls (Size, Rotation, Shadow) -->
+                <div class="control-group">
+                    <label class="control-label" data-i18n="deviceControls">Cihaz Ayarları</label>
+
+                    <!-- Size -->
+                    <div style="margin-bottom: 12px;">
+                        <span class="control-label" style="font-size: 10px; margin-bottom: 4px;"
+                            data-i18n="deviceSize">Boyut</span>
+                        <div class="slider-container">
+                            <input type="range" id="device-size" class="control-slider" value="60" min="30" max="90">
+                            <span id="device-size-value" class="slider-value">60%</span>
+                        </div>
+                    </div>
+
+                    <!-- Rotation -->
+                    <div style="margin-bottom: 12px;">
+                        <span class="control-label" style="font-size: 10px; margin-bottom: 4px;"
+                            data-i18n="deviceRotation">Döndürme</span>
+                        <div class="slider-container">
+                            <input type="range" id="device-rotation" class="control-slider" value="0" min="-45"
+                                max="45">
+                            <span id="device-rotation-value" class="slider-value">0°</span>
+                        </div>
+                    </div>
+
+                    <!-- Shadow -->
+                    <div>
+                        <span class="control-label" style="font-size: 10px; margin-bottom: 4px;"
+                            data-i18n="shadowIntensity">Gölge</span>
+                        <div class="slider-container">
+                            <input type="range" id="shadow-intensity" class="control-slider" value="60" min="0"
+                                max="100">
+                            <span id="shadow-intensity-value" class="slider-value">60%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Options -->
+                <div class="control-group">
+                    <label class="control-label" data-i18n="titleText">Başlık Metni</label>
+                    <input type="text" id="title-text" class="control-input full-width"
+                        data-i18n-placeholder="titlePlaceholder" placeholder="Başlık yazın...">
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label" data-i18n="fontFamily">Font Ailesi</label>
+                    <select id="font-family" class="control-select">
+                        <option value="Inter">Inter</option>
+                        <option value="Poppins">Poppins</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Open Sans">Open Sans</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label" data-i18n="fontSize">Font Boyutu</label>
+                    <div class="slider-container">
+                        <input type="range" id="font-size" class="control-slider" value="48" min="16" max="120">
+                        <span id="font-size-value" class="slider-value">48px</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label" data-i18n="textColor">Metin Rengi</label>
+                    <input type="color" id="text-color" class="color-picker" value="#ffffff">
+                </div>
+
+                <!-- Download Button -->
+                <div class="control-group action-group">
+                    <button id="download-btn" class="btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span data-i18n="download">İndir (PNG)</span>
+                    </button>
+                    <button id="download-all-btn" class="btn-secondary">
+                        <span data-i18n="downloadAll">Tümünü İndir</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="toolbar">
+                <h1 data-i18n="appTitle">iOS App Store Tasarım Aracı</h1>
+                <div class="toolbar-actions">
+                    <span class="help-text" data-i18n="helpText">📱 Telefonu sürükle | 🔄 Shift+sürükle = döndür | 📝
+                        Yazıları sürükle</span>
+                    <button id="reset-btn" class="btn-ghost">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                            <path d="M3 3v5h5" />
+                        </svg>
+                        <span data-i18n="reset">Sıfırla</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Canvas Area - Multiple Panels -->
+            <div class="canvas-container">
+                <div id="preview-container" class="preview-wrapper">
+                    <!-- Dynamic screens will be added here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <section class="seo-section">
+        <div class="seo-container">
+            <h2 class="seo-title">iOS App Store Screenshot Generator</h2>
+            <p class="seo-subtitle">Profesyonel, hızlı ve ücretsiz online iPhone mockup aracı.</p>
+
+            <div class="seo-grid">
+                <div class="seo-card">
+                    <h3>
+                        <div class="seo-icon">📱</div>
+                        iPhone 15 Mockups
+                    </h3>
+                    <p>En yeni iPhone 15 ve 14 Pro Max çerçeveleriyle uygulamanızı en modern şekilde sergileyin. App
+                        Store
+                        tarafından önerilen (6.7", 6.5") boyutlarda otomatik çıktı alın.</p>
+                </div>
+
+                <div class="seo-card">
+                    <h3>
+                        <div class="seo-icon">🎨</div>
+                        Sürükle & Bırak Editörü
+                    </h3>
+                    <p>Ekran görüntülerinizi doğrudan tarayıcıya sürükleyin. Cihazları istediğiniz gibi döndürün,
+                        metinleri
+                        konumlandırın ve arka plan renklerini marka kimliğinize göre ayarlayın.</p>
+                </div>
+
+                <div class="seo-card">
+                    <h3>
+                        <div class="seo-icon">⚡</div>
+                        Hızlı & Ücretsiz
+                    </h3>
+                    <p>Üyelik gerektirmez, watermark (filigran) yok. Tamamen tarayıcınızda çalışır, hiçbir veriniz
+                        sunuculara yüklenmez. Sınırsız sayıda yüksek çözünürlüklü PNG indirin.</p>
+                </div>
+            </div>
+
+            <div class="seo-card" style="margin-bottom: 60px;">
+                <h3>Neden App Store Screenshot Generator Kullanmalısınız?</h3>
+                <p>Apple App Store ve Google Play Store, uygulamanızın indirilme oranlarını (conversion rate) doğrudan
+                    etkileyen en önemli vitrinlerdir. Profesyonelce hazırlanmış, panoramik arka planlı ve cihaz
+                    çerçeveli
+                    ekran görüntüleri, kullanıcıların dikkatini çeker ve güven verir. Bu araç ile Photoshop veya Sketch
+                    gibi
+                    ağır programlara ihtiyaç duymadan, saniyeler içinde ASO (App Store Optimization) uyumlu görseller
+                    hazırlayabilirsiniz.</p>
+            </div>
+
+            <footer class="seo-footer">
+                <p>&copy; 2024 MockupStudio. All rights reserved.</p>
+                <div class="seo-keywords">
+                    <span>iOS Screenshot Maker</span> •
+                    <span>App Store Design Tool</span> •
+                    <span>iPhone Mockup Generator</span> •
+                    <span>App Store Ekran Görüntüsü Boyutları</span> •
+                    <span>Online Mockup Aracı</span> •
+                    <span>ASO Tools</span>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Hidden Canvas for Export -->
+    <canvas id="export-canvas" style="display: none;"></canvas>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
