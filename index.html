@@ -147,7 +147,10 @@
 
                 <!-- Device Controls (Size, Rotation, Shadow) -->
                 <div class="control-group">
-                    <label class="control-label" data-i18n="deviceControls">Cihaz Ayarları</label>
+                    <label class="control-label">
+                        <span data-i18n="deviceControls">Cihaz Ayarları</span>
+                        <span id="device-panel-indicator" class="panel-edit-indicator">(Ekran 1)</span>
+                    </label>
 
                     <!-- Size -->
                     <div style="margin-bottom: 12px;">
@@ -184,7 +187,10 @@
 
                 <!-- Text Options -->
                 <div class="control-group">
-                    <label class="control-label" data-i18n="titleText">Başlık Metni</label>
+                    <label class="control-label">
+                        <span data-i18n="titleText">Başlık Metni</span>
+                        <span id="title-panel-indicator" class="panel-edit-indicator">(Ekran 1)</span>
+                    </label>
                     <input type="text" id="title-text" class="control-input full-width"
                         data-i18n-placeholder="titlePlaceholder" placeholder="Başlık yazın...">
                 </div>

@@ -250,11 +250,17 @@ class ScreenshotDesigner {
             });
         });
 
-        // Device size slider
+        // Device size slider - only affects selected panel's phone
         this.deviceSizeSlider.addEventListener('input', () => {
-            this.settings.deviceSize = parseInt(this.deviceSizeSlider.value);
-            this.deviceSizeValue.textContent = `${this.settings.deviceSize}%`;
-            this.render();
+            const size = parseInt(this.deviceSizeSlider.value);
+            this.deviceSizeValue.textContent = `${size}%`;
+
+            // Update only the selected panel's phone size
+            const phone = this.phones.find(p => p.panelIndex === this.selectedPanel);
+            if (phone) {
+                phone.deviceSize = size;
+                this.render();
+            }
         });
 
         // Device rotation slider
@@ -277,10 +283,13 @@ class ScreenshotDesigner {
             this.render();
         });
 
+        // Title text input - only affects selected panel's text
         this.titleInput.addEventListener('input', () => {
-            this.settings.titleText = this.titleInput.value;
-            this.texts.forEach(t => t.content = this.titleInput.value);
-            this.render();
+            const text = this.texts.find(t => t.panelIndex === this.selectedPanel);
+            if (text) {
+                text.content = this.titleInput.value;
+                this.render();
+            }
         });
 
         this.textColorInput.addEventListener('input', () => {
@@ -321,7 +330,8 @@ class ScreenshotDesigner {
                 y: 0.55,
                 rotation: 0,
                 image: null,
-                panelIndex: index
+                panelIndex: index,
+                deviceSize: this.settings.deviceSize // Her telefon kendi boyutuna sahip
             });
         }
 
@@ -333,7 +343,7 @@ class ScreenshotDesigner {
             this.texts.push({
                 x: 0.5,
                 y: 0.12,
-                content: this.settings.titleText,
+                content: '', // Her panel için ayrı başlık
                 panelIndex: this.texts.length
             });
         }
@@ -353,9 +363,21 @@ class ScreenshotDesigner {
         if (phone) {
             this.deviceRotationSlider.value = Math.round(phone.rotation);
             this.deviceRotationValue.textContent = `${Math.round(phone.rotation)}°`;
+
+            // Update device size slider for this panel's phone
+            this.deviceSizeSlider.value = phone.deviceSize;
+            this.deviceSizeValue.textContent = `${phone.deviceSize}%`;
         } else {
             this.deviceRotationSlider.value = 0;
             this.deviceRotationValue.textContent = '0°';
+        }
+
+        // Update title text for this panel
+        const text = this.texts.find(t => t.panelIndex === index);
+        if (text) {
+            this.titleInput.value = text.content || '';
+        } else {
+            this.titleInput.value = '';
         }
 
         this.render();
@@ -372,6 +394,16 @@ class ScreenshotDesigner {
             </svg>
             ${text}
         `;
+
+        // Update panel indicators in sidebar
+        const panelNum = this.selectedPanel + 1;
+        const indicatorText = this.currentLang === 'tr' ? `(Ekran ${panelNum})` : `(Screen ${panelNum})`;
+
+        const deviceIndicator = document.getElementById('device-panel-indicator');
+        const titleIndicator = document.getElementById('title-panel-indicator');
+
+        if (deviceIndicator) deviceIndicator.textContent = indicatorText;
+        if (titleIndicator) titleIndicator.textContent = indicatorText;
     }
 
     render() {
@@ -413,12 +445,13 @@ class ScreenshotDesigner {
             unifiedCanvas.appendChild(phoneEl);
         });
 
-        if (this.settings.titleText) {
-            this.texts.forEach((text, index) => {
+        // Render texts - only show if this specific text has content
+        this.texts.forEach((text, index) => {
+            if (text.content) {
                 const textEl = this.createText(text, index, panelWidth, panelHeight);
                 unifiedCanvas.appendChild(textEl);
-            });
-        }
+            }
+        });
 
         this.previewContainer.appendChild(unifiedCanvas);
         this.updateDownloadButtonText();
@@ -467,7 +500,7 @@ class ScreenshotDesigner {
         phoneContainer.dataset.type = 'phone';
         phoneContainer.dataset.index = index;
 
-        const phoneHeight = panelHeight * (this.settings.deviceSize / 100);
+        const phoneHeight = panelHeight * ((phone.deviceSize || this.settings.deviceSize) / 100);
         const phoneWidth = phoneHeight * 0.48;
 
         const panelStartX = phone.panelIndex * panelWidth;
@@ -550,7 +583,7 @@ class ScreenshotDesigner {
         textEl.style.color = this.settings.textColor;
         textEl.style.fontFamily = this.settings.fontFamily;
         textEl.style.fontSize = `${this.settings.fontSize * scale}px`;
-        textEl.textContent = text.content || this.settings.titleText;
+        textEl.textContent = text.content;
         textEl.style.zIndex = '50';
 
         textEl.addEventListener('mousedown', (e) => this.handleMouseDown(e, 'text', index));
@@ -672,7 +705,7 @@ class ScreenshotDesigner {
         const panelExportWidth = this.settings.width;
 
         for (const text of this.texts) {
-            if ((text.content || this.settings.titleText) && text.panelIndex === panelIndex) {
+            if (text.content && text.panelIndex === panelIndex) {
                 this.drawText(ctx, text, panelExportWidth);
             }
         }
@@ -680,7 +713,8 @@ class ScreenshotDesigner {
         for (let i = 0; i < this.phones.length; i++) {
             const phone = this.phones[i];
             const phoneExportX = this.getPhoneExportX(phone, panelIndex, panelExportWidth);
-            const phoneHalfWidth = this.settings.height * (this.settings.deviceSize / 100) * 0.48 / 2;
+            const phoneDeviceSize = phone.deviceSize || this.settings.deviceSize;
+            const phoneHalfWidth = this.settings.height * (phoneDeviceSize / 100) * 0.48 / 2;
 
             if (phoneExportX + phoneHalfWidth >= 0 && phoneExportX - phoneHalfWidth <= panelExportWidth) {
                 await this.drawPhone(ctx, phone, panelIndex, panelExportWidth);
@@ -735,7 +769,7 @@ class ScreenshotDesigner {
         ctx.shadowBlur = 10;
         ctx.shadowOffsetY = 5;
 
-        ctx.fillText(text.content || this.settings.titleText, x, y);
+        ctx.fillText(text.content, x, y);
 
         ctx.shadowColor = 'transparent';
         ctx.shadowBlur = 0;
@@ -745,7 +779,8 @@ class ScreenshotDesigner {
     async drawPhone(ctx, phone, panelIndex, panelWidth) {
         const canvasHeight = this.settings.height;
 
-        const phoneHeight = canvasHeight * (this.settings.deviceSize / 100);
+        const phoneDeviceSize = phone.deviceSize || this.settings.deviceSize;
+        const phoneHeight = canvasHeight * (phoneDeviceSize / 100);
         const phoneWidth = phoneHeight * 0.48;
 
         const centerX = this.getPhoneExportX(phone, panelIndex, panelWidth);

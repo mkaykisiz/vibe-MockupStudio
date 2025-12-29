@@ -288,6 +288,19 @@ body {
     font-size: 10px;
 }
 
+/* Panel Edit Indicator - Shows which panel is being edited */
+.panel-edit-indicator {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--accent-primary);
+    background: rgba(102, 126, 234, 0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: auto;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
 .control-select,
 .control-input {
     width: 100%;
