@@ -547,6 +547,12 @@ class ScreenshotDesigner {
             const img = document.createElement('img');
             img.src = phone.image;
             img.className = 'screen-image';
+            img.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!this.hasDragged) {
+                    this.uploadImage(index);
+                }
+            });
             screenArea.appendChild(img);
         } else {
             const placeholder = document.createElement('div');
@@ -561,7 +567,9 @@ class ScreenshotDesigner {
             `;
             placeholder.addEventListener('click', (e) => {
                 e.stopPropagation();
-                this.uploadImage(index);
+                if (!this.hasDragged) {
+                    this.uploadImage(index);
+                }
             });
             screenArea.appendChild(placeholder);
         }
@@ -603,6 +611,9 @@ class ScreenshotDesigner {
     handleMouseDown(e, type, index) {
         e.preventDefault();
         e.stopPropagation();
+
+        // Reset drag status
+        this.hasDragged = false;
 
         const canvas = document.querySelector('.unified-canvas');
         const canvasRect = canvas.getBoundingClientRect();
@@ -666,6 +677,14 @@ class ScreenshotDesigner {
 
     handleMouseUp(e) {
         if (this.dragState.isDragging) {
+            // Calculate total distance moved to determine if it was a drag or click
+            const dx = e.clientX - this.dragState.startX;
+            const dy = e.clientY - this.dragState.startY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            // If moved more than 5 pixels, consider it a drag
+            this.hasDragged = distance > 5;
+
             this.dragState.isDragging = false;
             document.body.style.cursor = '';
         }
