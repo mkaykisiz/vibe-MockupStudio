@@ -418,8 +418,8 @@ class ScreenshotDesigner {
         const aspectRatio = this.settings.width / this.settings.height;
         const totalAspectRatio = (this.settings.width * this.screenCount) / this.settings.height;
 
-        // Minimum panel height to prevent panels from becoming too small
-        const minPanelHeight = 400;
+        // Minimum panel height - use 70% of container height or 500px, whichever is larger
+        const minPanelHeight = Math.max(containerHeight * 0.7, 500);
 
         let totalWidth, totalHeight;
         if (containerWidth / totalAspectRatio <= containerHeight) {
@@ -430,7 +430,7 @@ class ScreenshotDesigner {
             totalWidth = totalHeight * totalAspectRatio;
         }
 
-        // Ensure minimum panel height
+        // Ensure minimum panel height for better visibility on large monitors
         if (totalHeight < minPanelHeight) {
             totalHeight = minPanelHeight;
             totalWidth = totalHeight * totalAspectRatio;
