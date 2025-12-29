@@ -823,16 +823,23 @@ class ScreenshotDesigner {
         const screenHeight = phoneHeight - bezelWidth * 2;
         const screenRadius = cornerRadius - bezelWidth;
 
+        // Draw screen background
         ctx.beginPath();
         this.roundRect(ctx, screenX, screenY, screenWidth, screenHeight, screenRadius);
         ctx.fillStyle = '#000';
         ctx.fill();
-        ctx.clip();
 
+        // Draw image with separate clip (save/restore to not affect rest of phone)
         if (phone.image) {
+            ctx.save();
+            ctx.beginPath();
+            this.roundRect(ctx, screenX, screenY, screenWidth, screenHeight, screenRadius);
+            ctx.clip();
             await this.drawImage(ctx, phone.image, screenX, screenY, screenWidth, screenHeight);
+            ctx.restore();
         }
 
+        // Draw dynamic island on top
         const islandWidth = phoneWidth * 0.35;
         const islandHeight = phoneHeight * 0.025;
         const islandX = -islandWidth / 2;
